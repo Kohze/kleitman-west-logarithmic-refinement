@@ -11,7 +11,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}The last Johnson refinement}
 \fancyhead[R]{\small\color{sea}Kleitman--West problem}
-\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.1.0\quad 30 December 2026}
 \fancyfoot[R]{\color{ink}\thepage}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -40,7 +40,7 @@
 {\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
 {\small\textsuperscript{2}Cornell University}\\[2pt]
 {\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
-\date{\small 30 December 2026\vspace{-5pt}}
+\date{\small\color{sea}Research preprint v1.1.0\quad 30 December 2026\vspace{-5pt}}
 \begin{document}
 \maketitle
 \newcommand{\HH}{\mathcal H}
@@ -270,7 +270,7 @@ We include the residual argument, generalizing
 \cite[Section 6]{Four}. For either whole-cell base
 $J$ before or after replacement let $c_J$ be its
 largest external degree minus $m$, and $g_J$ its
-smallest internal degree minus $m+B-1$. By
+smallest internal degree minus $(m+B-1)$. By
 \cite[Sections 1--3]{Lines}, the best centered
 gain at a signed nested change $t'$ of absolute
 size at most $(1/2+o(1))k$ is
@@ -522,7 +522,7 @@ a subsequence of $3,\ldots,r-2$, as claimed.
 \end{proof}
 
 \section{Checks}
-The script \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/checks/last_lines.py}{\texttt{last\_lines.py}} tests finite regions
+The script \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/checks/last_lines.py}{\texttt{last\_lines.py}} tests finite regions
 with three through five specified positions. It varies
 the gaps within the low and high positions and includes
 examples with one long distinguished line. It checks
@@ -534,7 +534,7 @@ give 3,999 steps with 570,386 cell incidences.
 The checks may retain lines even when the proof
 would stop. They do not test optimality of the regions.
 
-The file \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/lean/LastLines.lean}{\texttt{LastLines.lean}} checks selected score
+The file \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/lean/LastLines.lean}{\texttt{LastLines.lean}} checks selected score
 and displacement identities, the triangle estimate,
 the long-line inequalities and the geometric decrease.
 The exchanges of families, uniformity assertions and
@@ -543,10 +543,10 @@ limiting arguments remain paper proofs.
 No priority claim is made.
 
 \section*{Sources and verification}
-The \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.tex}{\LaTeX{} source},
-\href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
-\href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
-\href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+The \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/tag/v1.1.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/evidence/lean.txt}{kernel log} records the checks of selected
 declarations. The main theorems rely on the written proofs.
 
 \section*{Generative AI disclosure}
@@ -554,16 +554,14 @@ OpenAI Codex contributed substantially to the mathematical development, checking
 
 \begin{thebibliography}{9}
 \bibitem{Lines} R. Gounder and S. Schmidt, \emph{Optimal clique
-extensions in Johnson graphs}, companion preprint, 30 December 2026.
+extensions in Johnson graphs}, \href{https://github.com/Kohze/kleitman-west-clique-extensions/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Triples} R. Gounder and S. Schmidt, \emph{Bounded frontiers
-for optimal triple systems}, companion preprint, 30 December 2026.
+for optimal triple systems}, \href{https://github.com/Kohze/kleitman-west-bounded-triples/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Four} R. Gounder and S. Schmidt, \emph{Bounded frontiers
-at rank four}, companion preprint, 30 December 2026.
+at rank four}, \href{https://github.com/Kohze/kleitman-west-bounded-rank-four/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{Search} R. Gounder and S. Schmidt, \emph{A subexponential
-algorithm for the Kleitman--West problem}, companion preprint,
-30 December 2026.
+algorithm for the Kleitman--West problem}, \href{https://github.com/Kohze/kleitman-west-subexponential/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \bibitem{First} R. Gounder and S. Schmidt, \emph{Concentration
-on lines near complete Johnson families}, companion preprint,
-30 December 2026.
+on lines near complete Johnson families}, \href{https://github.com/Kohze/kleitman-west-line-concentration/releases/tag/v1.1.0}{preprint v1.1.0}, 30 December 2026.
 \end{thebibliography}
 \end{document}
