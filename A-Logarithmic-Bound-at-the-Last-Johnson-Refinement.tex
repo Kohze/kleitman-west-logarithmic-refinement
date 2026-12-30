@@ -1,0 +1,569 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,graphicx}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdfauthor={Robin Gounder and Samuel Schmidt},
+ pdftitle={A logarithmic bound at the last Johnson refinement}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The last Johnson refinement}
+\fancyhead[R]{\small\color{sea}Kleitman--West problem}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint v1.0.0\quad 30 December 2026}
+\fancyfoot[R]{\color{ink}\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}[1]{\binom{#1}{2}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{2pt plus 1pt}
+\raggedbottom
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\av}{\overline d}
+\newcommand{\set}[2]{\binom{#1}{#2}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\mathcal C(#1)}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\Ph}{\Phi}
+\newcommand{\bad}{\mathcal B}
+\title{\vspace{-30pt}\bfseries\color{ink}A logarithmic bound at the last Johnson refinement}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small 30 December 2026\vspace{-5pt}}
+\begin{document}
+\maketitle
+\newcommand{\HH}{\mathcal H}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{abstract}
+Consider the last refinement of a shifted optimal
+family in the fixed-rank Kleitman--West problem, when
+one middle letter remains free. Above each minimal
+missing tuple of the preceding base, all the new whole
+cells can be covered by $O_r(\log n)$ coordinate lines.
+The bound is independent of the number and spacing of
+the earlier corners. We repeatedly retain a long line
+in one distinguished direction. If there is no such
+line, an exchange along a second direction forces
+concentration. This removes the last factorial loss
+from a frontier bound for every shifted optimum.
+\end{abstract}
+
+\section{Statements}
+In $J(n,r)$ vertices are $r$-sets of $[n]$, called
+words, adjacent when they differ by an exchange.
+Optimal families maximize the number of induced edges
+at their size. Shifted families are ideals in the
+coordinatewise order on increasing words. Write
+$f(X)$ for the larger of the number of maximal members
+and the number of minimal missing members of an ideal.
+These two lists are its frontiers.
+
+\begin{theorem}\label{main}
+At every fixed $r\ge5$ a shifted optimal family $X$
+in $J(n,r)$ satisfies
+\[
+ f(X)=O_r\left(n^{1-2/(r-2)!}\log(n+1)\right).
+\]
+In particular at rank five this is $O(n^{2/3}\log n)$.
+\end{theorem}
+
+It follows by the antichain search of \cite{Search}
+that the whole profile can be computed exactly for all
+sufficiently large $n$ in time
+\[
+ \exp\left(O_r(n^{1-2/(r-2)!}\log^3(n+1))\right).
+\]
+Use the cutoff
+$\lceil n^{1-2/(r-2)!}\rceil\lceil\log_2(n+1)\rceil^2$
+to absorb the implicit constant. We do not obtain an
+effective starting dimension. At ranks three and four
+the frontiers are bounded by \cite{Triples,Four}.
+
+The proof uses the bounded first refinement of
+\cite{First} and improves the last refinement analyzed
+in \cite{Lines}. We give the precise local statement.
+We work with fixed $r$ along sequences with $k\to\infty$.
+The current ground has size $N\asymp k$. A low strip
+is an initial interval of length $o(k)$, and a high
+strip is an interval from $k-o(k)$ through a support
+bound $W=k+o(k)$, $W\le N$. A base of type $(a,b)$
+is a shifted family determined on $[W]$ by the low
+letters among the first $a$ positions and the high
+letters among the last $b$ positions, with their
+positions recorded. No word uses a letter above $W$.
+When $b=0$ require $W=N$. The support restriction
+can otherwise be read in the last letter.
+
+Let $F$ be such a base with $a+b\le r-2$. Put
+$A=r-b-1>a$. Refine to indices specifying the first
+$A$ and last $b$ entries and leaving one free letter.
+Use normalized coordinates, subtracting the position
+in the full word from each specified letter. The
+resulting indices are all weakly increasing tuples
+of length $r-1$ on $[0,N-r]$. A cell contains the
+words having one such index. A line of indices varies
+one coordinate, holding the others fixed.
+
+\begin{theorem}\label{last}
+Suppose $G$ is formed from $F$ by adjoining $o(k)$
+whole cells in this refinement, each with the $A$
+initial letters $o(k)$ and the $b$ final letters
+$k+o(k)$, uniformly. Suppose $G$ is shifted and
+some optimal family $X$ is nested with $G$ at
+signed size change $t=|X|-|G|$ with
+$|t|\le(1/2+o(1))k$. For each minimal missing index
+$p$ of $F$ in the refined order, the indices added
+above $p$ are covered by $O_r(\log(k+1))$ lines.
+Consequently
+\[
+ f(G)=O_r\big((1+f(F))\log(k+1)\big).
+\]
+If $X$ is shifted, the same bound holds for $f(X)$.
+\end{theorem}
+
+We prove the local result without any separation
+assumption between the minimal missing indices.
+The hypotheses are those supplied by the last
+rounding in \cite[Section 3]{Lines}.
+
+\section{A region above one missing index}
+Fix $p$ with nonempty region $T$ of added indices
+above it. Write each such index as $p+x$ with
+$x_i\ge0$. If $d_i=p_{i+1}-p_i$ then the constraints
+are
+\begin{equation}\label{constraints}
+ x_i\le d_i+x_{i+1}\quad (1\le i<r-1),\qquad
+ x_{r-1}\le N-r-p_{r-1}.
+\end{equation}
+The region is an ideal among these feasible vectors.
+Use $u=A$ for the last low position, and when $b>0$
+use $v=A+1$ for the first high position. When $b=0$
+write $x_v=0$ throughout, omit all references to
+$v$ lines and replace $p_v$ by $N-r$ in endpoints.
+
+The low entries of $p$ are $o(k)$. All its high
+entries are $k+o(k)$. Indeed if $p_v$ lay a fixed
+positive fraction below $k$, decrease the first
+high coordinate of an added index through a linear
+number of values while keeping it at least $p_v$.
+The other positions may stay unchanged, giving too
+many added cells. Thus the gap between the low and
+high slots is of order $k$. The indices in this
+region are at distance $o(k)$ from $p$: a path
+from $p$ to $p+x$ increasing one coordinate by
+one at a time has length $\sum x_i$, and lies in
+the region. In particular the middle gap does not
+constrain the comparisons below.
+
+An arbitrary initial $u$ line at the origin of
+length $o(k)$ can be used as a replacement for
+$T$. Indeed the newly specified low positions
+of $p$ have their least values given the old
+positions, namely the last old low value or zero.
+Otherwise one could decrease those new entries and
+remain missing. Any predecessor of the line with
+a smaller old index belongs to $F$ by minimality,
+and all other predecessors are on the line. In
+particular no other missing region can block the
+extension of this line. All successors in $G$ of
+a removed tuple were in $T$.
+
+\paragraph{Retaining lines.}
+When $b>0$, project off coordinate $v$. Each nonempty
+fiber of $T$ starts at zero in coordinate $v$, since
+the low-high gap is large. The set of projected
+tuples is an ideal in the feasible projected order.
+Retain whole $v$ lines above an ideal of $s$ projected
+tuples. Call the remainder $U$ and set $h=|U|$.
+The retained portion is an ideal in $T$, so $U$
+may be removed without other removals. Each retained
+line intersects the $u$ axis in at most one point.
+The retained points on that axis form an initial
+segment of length $e\le s$. Replace $U$ by the $h$
+points on the $u$ axis starting at $e$. This is
+feasible by the preceding paragraph, even across
+other regions. If $b=0$ take $s=e=0$.
+
+We will analyze steps with $h/(s+1)\to\infty$.
+For any point of $U$,
+\begin{equation}\label{length}
+ \sum_i x_i\le h+s .
+\end{equation}
+Indeed first take a path at $x_v=0$ to its projected
+tuple, increasing coordinates from right to left,
+then increase $x_v$. The first part meets at most
+$s$ retained points and the last part none. This
+also proves the assertion without a $v$ coordinate.
+
+\section{The cost of a replacement}
+Write $B=1+p_v-p_u\sim k$, and put $m=\sum p_i+p_u$,
+where the sum uses only the actual index positions.
+The weights $\wt(w)=\sum_{i=1}^r(w_i-i)$ on a cell
+are consecutive between
+\[
+ m+\sum_i x_i+x_u,\qquad
+ m+B-1+\sum_i x_i+x_v .
+\]
+They count ordinary edges to earlier words in a
+shifted family. In doubled units, less $2m+B-1$
+per word, the score of the cell is therefore
+\begin{equation}\label{cell}
+ (2\sum_i x_i+x_u+x_v)(B+x_v-x_u).
+\end{equation}
+Use the following notation for $U$:
+\[
+ S_i=\sum_{x\in U}x_i,\quad S=\sum_i S_i,\qquad
+ K=\binom h2+eh,\quad
+ z=K+S_v-S_u .
+\]
+The replacement has total displacement $K$ on the
+$u$ axis and decreases the volume by $z$. In fact
+$z\ge0$. At fixed other coordinates a $u$ line
+in $U$ may have a positive initial offset, so we
+justify this assertion separately. A path from
+zero to a point with $x_u=l$ passes through the
+first $l$ points of the $u$ axis if we can keep
+the other low coordinates zero there. This is
+possible by the large gap to the high positions:
+first raise $u$, then complete the other coordinates
+in feasible order. Thus all these axis points
+belong to $T$, and at most $e$ were retained.
+In any linear extension of $U$, an element at
+zero-based index $a$ consequently has $x_u\le e+a$.
+Sum this inequality to get $S_u\le K$.
+
+\begin{lemma}\label{price}
+Let $l$ be the number of cells removed and not
+put back. Along steps with $h/(s+1)\to\infty$,
+\begin{equation}\label{bound}
+ K-S-S_v\le O_r(h+h^2 l/B).
+\end{equation}
+If $z=\Theta(h^2)$ and $h^2/B$ stays bounded away
+from zero, the right side may be decreased by
+$\Omega(h^2)$.
+\end{lemma}
+\begin{proof}
+The change in centered full-cell score by
+\eqref{cell} and \eqref{length} is
+\[
+ B(3K-2S-S_u-S_v)+O_r(h^2 l).
+\]
+We show that adjusting the residual costs at most
+$Bz+O_r(Bh+h^2l)$ with a strict saving of order
+$Bz$ in the indicated case. Note that $z=O_r(hl)$
+by \eqref{length}. Comparison at equal size then
+gives \eqref{bound} since
+$3K-2S-S_u-S_v-z=2(K-S-S_v)$.
+
+We include the residual argument, generalizing
+\cite[Section 6]{Four}. For either whole-cell base
+$J$ before or after replacement let $c_J$ be its
+largest external degree minus $m$, and $g_J$ its
+smallest internal degree minus $m+B-1$. By
+\cite[Sections 1--3]{Lines}, the best centered
+gain at a signed nested change $t'$ of absolute
+size at most $(1/2+o(1))k$ is
+\begin{equation}\label{clique}
+ -B|t'|+(t')^2+
+ \begin{cases}
+ 2t' c_J&t'\ge0,\\
+ 2t' g_J&t'<0 .
+ \end{cases}
+\end{equation}
+Both bases satisfy the required record conditions,
+since all modified cells use only low and high
+positions in widened strips. If $b=0$, the support
+is the full ground and only low records are needed.
+The degree bounds there are $bk+o(k)$ from above
+for external degrees and $(b+1)k-o(k)$ from below
+for the minimum internal degree. Local candidates
+give the reverse bounds: the first available
+point on the $u$ axis is addable, and a maximal
+point of the removed or replacing part is removable.
+Their cell endpoints have offsets $O_r(h)$ from the
+reference endpoints by \eqref{length}. In particular
+$c_J,g_J=o(B)$ and $c_J,-g_J\ge-O_r(h)$.
+
+At the same $t$, an extremal contact can get worse
+by only $O_r(h)$ per word. It occurs at a minimal
+missing or maximal chosen word by \cite[Lemma 1]{Lines}
+and its dual. If such a frontier word disappears
+from that frontier, it or an immediate neighbor
+in the order has changed status. Thus its index
+is within one step of a modified cell, and its
+free letter is an endpoint, giving the same
+$O_r(h)$ offset. Use the local candidates in the
+new base. This comparison costs $O_r(Bh)$.
+
+For $z=o(B)$ use \eqref{clique} at $t+z$. The
+slope as a function of absolute size $w$ is
+$-B+2w+2c_J$ for additions, and $-B+2w-2g_J$
+for holes. From the preceding bounds both slopes
+lie in $[-B-O_r(h),B]$ on the required range.
+Thus the cost is at most $(B+O_r(h))z$, including
+a possible sign change.
+
+If $z/B\to v$ with $0<v<\infty$, extend or shorten
+the replacement line locally to reach signed change
+$t+z$ with whole cells and at most one segment.
+Each cell has length $B+O_r(h)$ and centered
+score $O_r(Bh)$. In units $B^2$ the limiting
+cost is $H_1(u_0+v)$, where $u_0=\lim t/B$
+and $H_1(x)=\{x\}(1-\{x\})$. This follows by
+summing the consecutive weights on the last segment.
+The old cost was $H_1(u_0)$ by \eqref{clique},
+and the increase is at most $H_1(v)<v$ by direct
+expansion. If $z/B\to\infty$, the same construction
+costs $O_r(B^2+hz)=o(Bz)$. It uses $o(h)$ cells
+since $z=O(h^2)=o(Bh)$. This proves both estimates.
+\end{proof}
+
+\section{Pair counts and the long line}
+For each actual coordinate $i$ let $P_i$ count
+unordered pairs of points in $U$ differing only
+in that coordinate. Write $P_v=0$ if $b=0$.
+Put $R=\binom h2-\sum_i P_i$. Thus $R$ counts
+pairs differing in at least two coordinates.
+
+\begin{lemma}\label{directions}
+If $h/(s+1)\to\infty$ and all $v$ lines in $U$
+have length at most $h/3$, all but $O_r(s+1)$
+points of $U$ lie on a single line. This also
+holds when $b=0$.
+\end{lemma}
+\begin{proof}
+For $x\in U$ let $p_i(x)$ count earlier points on
+its $i$ line in $U$. Then
+\begin{equation}\label{offset}
+ 0\le x_i-p_i(x)=O_r(\sqrt h+s+1).
+\end{equation}
+Before retention the first feasible $i$ coordinate
+with all others fixed is
+$\delta=\max(0,x_{i-1}-d_{i-1})$ for $i>1$,
+and zero for $i=1$. At most $s$ points of a
+non-$v$ line are retained, and any remaining $v$
+line is intact. To bound $\delta>0$, set
+$x'_{i-1}=d_{i-1}+a$ and $x'_i=b'$ for
+$0\le a\le b'\le\delta$, leaving the other
+entries unchanged. If lowering $x_{i-1}$ would
+violate an earlier constraint, lower the preceding
+coordinates recursively to the smaller of their
+old value and their new permitted upper bound.
+This gives a point in $T$ for every such pair.
+Each retained $v$ line covers at most $\delta+1$
+of the points, since at least one of the two
+varying coordinates is not $v$. Thus
+$(\delta+1)(\delta+2)/2\le h+s(\delta+1)$,
+which proves \eqref{offset}. In direction $v$
+the offset is zero.
+
+By summing and using Lemma~\ref{price},
+$R-P_v\le o(h^2)$, since $h=o(B)$.
+Let $W$ be the longest $v$ line if present.
+Every off-line point pairs in one direction with
+at most one point of this line, so
+\[
+ R\ge(W-1)(h-W),\qquad P_v\le h(W-1)/2.
+\]
+At $W\le h/3$ this gives $P_v\le 3R/4$. Thus
+$R=o(h^2)$, also if $b=0$.
+
+This forces a line of length $L=h-D$ with $D=o(h)$.
+Indeed some point differs in at least two positions
+from $o(h)$ others by averaging. Its incident
+coordinate lines cover the rest, so one line has
+length at least $(h-o(h))/(r-1)$. Now
+$R\ge(L-1)(h-L)$ for a longest line. Its direction
+$i$ cannot be $v$.
+
+We justify a sharper estimate on this line. All
+other coordinates must be zero for large $h$.
+Otherwise take the first positive coordinate $j$
+other than $i$. Decrease it by one at every point
+of the line. The constraint on its left is satisfied
+unless $j=i+1$, in which case at most the largest
+value of coordinate $i$ can fail. The right constraint
+only becomes easier. Hence there are at least $L-1$
+points of $T$ off that line on a parallel line.
+At most $s$ are retained since $i\ne v$, contradicting
+$D=o(h)$. Thus this long line is on an axis, with
+initial offset at most $s$ from retention. Its
+contribution to $S-\sum P_i$ is at most $sh$.
+On the other $D$ points use \eqref{offset}.
+Also $P_v\le \binom{D+1}2$ by perpendicular
+pair counting.
+
+If $i=u$, at most $D$ cells are changed by
+the pure replacement: the $u$ axis in $U$ is
+an interval starting at $e$. If $i\ne u$, then
+$S_u,S_v=o(h^2)$ and $z\sim h^2/2$. In this case
+$h^2/B\to0$, or the strict saving in
+Lemma~\ref{price} contradicts $R-P_v\ge0$ and
+the $o(h^2)$ offset bound. Thus $h^2 l/B$ is
+$O(h^2D/B)$ in the first case and $o(h)$ in the
+second. Inserting the improved bounds in
+\eqref{bound} gives
+\[
+ (L-1)D\le O_r\big(D^2+(s+1)h+
+                         D(\sqrt h+s+1)+h^2D/B\big).
+\]
+Since $D=o(h)$ and $s=o(h)$, this proves
+$D=O_r(s+1)$.
+\end{proof}
+
+\begin{lemma}\label{peel}
+If $h/(s+1)\to\infty$ and a remaining $v$ line
+has length at least $h/3$, a line of length at
+least $h/4$ can be retained next while preserving
+the projected ideal condition.
+\end{lemma}
+\begin{proof}
+Take such a line and decrease its projected index
+to a minimal one among the remaining projections
+below it. This is possible in the finite order.
+The only way its length can decrease is a reduction
+of coordinate $v+1$ when that coordinate exists.
+Indeed varying $v$ from zero is permitted through
+the smaller of the old endpoint and the new upper
+bound, by downward closure in $T$. When $v$ is
+last the upper bound is unchanged.
+
+When $v$ is not last, its successor coordinate
+on the original line is $o(h)$. To see this,
+let that value be $a$ and the line length $L$.
+For each integer $0\le i\le\min(a,\lfloor L/2\rfloor)$
+decrease $a$ by $i$. The first $L-i$ points remain
+feasible after this decrease and belong to $T$.
+At most $s$ of these projected positions are
+retained and at most $2h/L$ can remain in $U$.
+Thus $\min(a,\lfloor L/2\rfloor)+1\le s+2h/L$,
+proving the assertion. The minimal remaining
+projection therefore has length at least
+$h/3-o(h)$. Retaining it preserves the ideal
+condition.
+\end{proof}
+
+\section{Iteration}
+\begin{proof}[Proof of Theorem~\ref{last}]
+Start with no retained lines. While a minimal
+available projected position has a line of length
+at least $h/4$, retain it. Each step multiplies
+$h$ by at most $3/4$, so there are $s=O(\log(k+1))$
+steps. If there is no $v$ coordinate, skip the loop.
+At termination the remainder is covered by
+$O_r(s+1)$ lines. Otherwise take a sequence on
+which the necessary number divided by $s+1$ tends
+to infinity. Then $h/(s+1)\to\infty$. Lemma~\ref{peel}
+rules out a remaining $v$ line of length $h/3$
+or more, and Lemma~\ref{directions} gives the
+required cover by one line and $O_r(s+1)$ individual
+points. A point may be viewed as a line segment
+of length one. This proves the asserted logarithmic
+cover. It applies uniformly over the choices of
+$p$ by the same subsequence argument.
+
+At the index level the number of minimal missing
+tuples of $F$ is bounded by $f(F)$, since each
+has a unique least extension to a word, itself
+minimal missing. Every added index lies above at
+least one such tuple. Each line is a chain, and
+its immediate predecessors or successors obtained
+by changing a given coordinate by one form chains.
+Consequently any antichain meets the union of a
+line and its immediate neighbors in $O_r(1)$
+points. The changed frontier indices are all in
+these unions. A whole-cell ideal lifts to words
+without increasing frontier sizes, by the monotone
+least and greatest extensions of \cite[Section 2]{Search}.
+Finally $X$ differs from $G$ by a clique by the
+one-sided formulas of \cite{Lines}, since it is
+optimal and nested. For shifted $X$ this costs
+only $O_r(1)$ frontier words \cite[Lemma 5]{Lines}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the induction of \cite[Corollary 2]{First},
+starting at the bounded rank-four case. In the
+initial orientation, an interior partial link
+uses rank induction, as does a sparse complementary
+family at the upper endpoint apart from the bounded
+exceptional models there. At a lower endpoint
+the first possible length-two step has bounded
+frontier by \cite{First}. Steps at tuple lengths
+$\ell$ from three through $r-2$ take a bound
+$O(n^{1-\gamma})$ to $O(n^{1-\gamma/\ell})$
+by the change estimate of \cite[Lemma 3]{Search}.
+If the rounded description has an optimal partial
+cell of rank $j$ at one of these steps, add the
+bound for that smaller rank to the corresponding
+whole-cell bounds and terminate. Its exponent
+saving is strictly larger than the one claimed
+here, so a logarithm there causes no loss.
+
+At length $r-1$ apply Theorem~\ref{last}, giving
+only a logarithmic factor. If an earlier residual
+has size $o(k)$ the clique formula suffices directly.
+The lengths increase strictly, including after a
+restriction and reversal. Such changes cost at most
+a constant additional frontier size. The possible
+divisors of the initial saving one therefore form
+a subsequence of $3,\ldots,r-2$, as claimed.
+\end{proof}
+
+\section{Checks}
+The script \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/checks/last_lines.py}{\texttt{last\_lines.py}} tests finite regions
+with three through five specified positions. It varies
+the gaps within the low and high positions and includes
+examples with one long distinguished line. It checks
+the axis volume comparison, sums of the individual
+word weights, offsets of lines, the perpendicular
+pair bound and the change in length on passing to a
+minimal remaining projection. The 597 input regions
+give 3,999 steps with 570,386 cell incidences.
+The checks may retain lines even when the proof
+would stop. They do not test optimality of the regions.
+
+The file \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/lean/LastLines.lean}{\texttt{LastLines.lean}} checks selected score
+and displacement identities, the triangle estimate,
+the long-line inequalities and the geometric decrease.
+The exchanges of families, uniformity assertions and
+limiting arguments remain paper proofs.
+
+No priority claim is made.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/tag/v1.0.0}{GitHub release} includes the \href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.tex}{\LaTeX{} source},
+\href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/README.md}{reproduction instructions}, numerical evidence and a
+\href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/checks/replay.py}{Lean replay script}. The
+\href{https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.0.0/evidence/lean.txt}{kernel log} records the checks of selected
+declarations. The main theorems rely on the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{9}
+\bibitem{Lines} R. Gounder and S. Schmidt, \emph{Optimal clique
+extensions in Johnson graphs}, companion preprint, 30 December 2026.
+\bibitem{Triples} R. Gounder and S. Schmidt, \emph{Bounded frontiers
+for optimal triple systems}, companion preprint, 30 December 2026.
+\bibitem{Four} R. Gounder and S. Schmidt, \emph{Bounded frontiers
+at rank four}, companion preprint, 30 December 2026.
+\bibitem{Search} R. Gounder and S. Schmidt, \emph{A subexponential
+algorithm for the Kleitman--West problem}, companion preprint,
+30 December 2026.
+\bibitem{First} R. Gounder and S. Schmidt, \emph{Concentration
+on lines near complete Johnson families}, companion preprint,
+30 December 2026.
+\end{thebibliography}
+\end{document}

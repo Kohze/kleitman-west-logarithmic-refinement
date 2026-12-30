@@ -1,0 +1,20 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+13b9443faa27fc69b6fbf07b25f01e867ff11aa16553231bf87d8849950f950a  LastLines.lean
+'LastLines.shiftWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.axisSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.displacement' depends on axioms: [propext, Quot.sound]
+'LastLines.offsetBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.pairGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.projectionCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.decrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.parallel' depends on axioms: [propext, Quot.sound]
+'LastLines.localSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LastLines.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.LastLines
+Exit status 0
