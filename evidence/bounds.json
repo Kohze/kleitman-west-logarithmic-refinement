@@ -1,0 +1,215 @@
+{
+  "checks": 41,
+  "columns": [
+    "clearing power",
+    "translated degree",
+    "positive coefficients"
+  ],
+  "positive_margins": {
+    "absorb_long": [
+      188,
+      188,
+      189
+    ],
+    "absorb_short": [
+      188,
+      188,
+      189
+    ],
+    "all_offsets": [
+      99,
+      54,
+      55
+    ],
+    "average": [
+      40,
+      40,
+      41
+    ],
+    "bernoulli": [
+      0,
+      0,
+      1
+    ],
+    "box_linear_term": [
+      0,
+      2,
+      3
+    ],
+    "box_volume": [
+      199,
+      199,
+      200
+    ],
+    "capacity_derivative": [
+      0,
+      4,
+      5
+    ],
+    "change_in_one_cell": [
+      0,
+      2,
+      3
+    ],
+    "charge_absorption": [
+      0,
+      6,
+      7
+    ],
+    "defect": [
+      135,
+      99,
+      100
+    ],
+    "direction_excluded": [
+      35,
+      35,
+      36
+    ],
+    "inherited_excess": [
+      2,
+      1,
+      2
+    ],
+    "long_exceptions": [
+      0,
+      26,
+      27
+    ],
+    "matched_error": [
+      0,
+      12,
+      13
+    ],
+    "neutral_budget": [
+      188,
+      188,
+      189
+    ],
+    "neutral_gain": [
+      100,
+      100,
+      101
+    ],
+    "neutral_residual": [
+      0,
+      24,
+      25
+    ],
+    "packing_gain": [
+      92,
+      88,
+      89
+    ],
+    "packing_price": [
+      188,
+      180,
+      181
+    ],
+    "pair_error": [
+      188,
+      148,
+      149
+    ],
+    "parallel_axis": [
+      100,
+      100,
+      101
+    ],
+    "partial_endpoints": [
+      0,
+      2,
+      3
+    ],
+    "peel_drop": [
+      100,
+      98,
+      99
+    ],
+    "projection_budget": [
+      0,
+      2,
+      3
+    ],
+    "record_cost": [
+      0,
+      4,
+      5
+    ],
+    "retained_length": [
+      2,
+      1,
+      2
+    ],
+    "return_cost": [
+      0,
+      120,
+      121
+    ],
+    "score_derivative": [
+      0,
+      4,
+      5
+    ],
+    "short_exceptions": [
+      0,
+      26,
+      27
+    ],
+    "short_rows": [
+      0,
+      1,
+      2
+    ],
+    "signed_ground": [
+      0,
+      4,
+      5
+    ],
+    "support_ratio": [
+      2,
+      0,
+      1
+    ],
+    "terminal_cap": [
+      0,
+      100,
+      101
+    ],
+    "terminal_cost": [
+      0,
+      120,
+      121
+    ],
+    "total_frontier": [
+      0,
+      110,
+      111
+    ],
+    "translation_s": [
+      188,
+      188,
+      189
+    ],
+    "two_line_floor": [
+      100,
+      98,
+      99
+    ],
+    "two_line_tail": [
+      8,
+      4,
+      5
+    ],
+    "unique_longest": [
+      2,
+      2,
+      3
+    ],
+    "volume_displacement": [
+      199,
+      199,
+      200
+    ]
+  }
+}

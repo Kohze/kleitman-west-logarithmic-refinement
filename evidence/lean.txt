@@ -16,5 +16,27 @@ Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
 'LastLines.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'LastLines.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
 
+23e419d614c7107820357f88c9137e8691530cd328fe651e6b6fb17043ab5476  LocalExchange.lean
+'LocalExchange.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalExchange.dualContribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalExchange.cellMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalExchange.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalExchange.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalExchange.smallLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalExchange.nearLongest' depends on axioms: [propext, Quot.sound]
+'LocalExchange.capTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalExchange.packingContradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalExchange.finalAbsorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+b920d52011288db6ed35a3353b5fb1a29c39803743129fb31e0d37e7710349a8  FinitePacking.lean
+'FinitePacking.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePacking.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePacking.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePacking.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePacking.iterates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FinitePacking.stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+replaying CubeReview.LocalExchange
 replaying CubeReview.LastLines
+replaying CubeReview.FinitePacking
 Exit status 0

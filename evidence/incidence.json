@@ -1,0 +1,11 @@
+{
+  "direct": 950089,
+  "edges_per_orientation": 99811,
+  "graphs": 44,
+  "one_end_empty": 278,
+  "outside_to_inside": 23881,
+  "signed_cases": 2292,
+  "splits": 488,
+  "strict_losses": 1826,
+  "through_middle": 273129
+}

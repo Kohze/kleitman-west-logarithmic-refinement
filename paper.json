@@ -1,6 +1,6 @@
 {
   "id": "A-Logarithmic-Bound-at-the-Last-Johnson-Refinement",
-  "title": "A logarithmic bound at the last Johnson refinement",
+  "title": "Bounded frontiers for shifted Johnson optimizers",
   "authors": [
     {
       "given-names": "Robin",
@@ -15,8 +15,8 @@
     }
   ],
   "date": "2026-12-30",
-  "abstract": "At the last refinement the new cells above one minimal missing tuple are covered by logarithmically many coordinate lines.",
-  "scope": "The local theorem requires a one-letter interval, a nested optimum and the clipping conditions. The resulting exact search has an ineffective starting dimension.",
+  "abstract": "For each fixed rank, the numbers of maximal members and minimal missing members of every shifted Johnson optimizer are bounded independently of ground size and family size. This gives a polynomial search at fixed rank.",
+  "scope": "The proof uses earlier localization and clique results. The explicit cutoff holds for sufficiently large dimensions with no effective starting dimension. It is not a practical search bound.",
   "keywords": [
     "Johnson graph",
     "Kleitman–West problem",
@@ -24,45 +24,62 @@
     "line covering",
     "edge isoperimetry"
   ],
-  "pages": 6,
+  "pages": 12,
   "pdf": {
     "path": "A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.pdf",
-    "sha256": "e36c8cf5c595d907fedc1580b80bfae023535eb07b73d31340241a69850dab90",
-    "bytes": 228361
+    "sha256": "c127c6af8ac2b6499a6fbb13541530dbe7047138e4b5d7ac97bd7da271b0bcdc",
+    "bytes": 296396
   },
   "tex": {
     "path": "A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.tex",
-    "sha256": "36e2ea99286805dc093eec5166448d8656929e6514cf378c9cc2c5ae2c2224a9",
-    "bytes": 23963
+    "sha256": "cf7ed9e9b5898fbaeb7bf9572ce0f9eb99076d2ab274414d1e3ca53211a27258",
+    "bytes": 45929
   },
-  "pdf_url": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/download/v1.1.0/A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.pdf",
-  "tex_url": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/download/v1.1.0/A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.tex",
+  "pdf_url": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/download/v1.2.0/A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.pdf",
+  "tex_url": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/download/v1.2.0/A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.tex",
   "repository": "https://github.com/Kohze/kleitman-west-logarithmic-refinement",
-  "source_directory": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/tree/v1.1.0/",
+  "source_directory": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/tree/v1.2.0/",
   "citation": "A-Logarithmic-Bound-at-the-Last-Johnson-Refinement.bib",
-  "release": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/tag/v1.1.0",
-  "version": "v1.1.0",
+  "release": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/tag/v1.2.0",
+  "version": "v1.2.0",
   "status": "preprint",
   "resource_type": "report",
   "ai_disclosure": "OpenAI Codex contributed substantially to the mathematical development, checking, literature search, writing, formalization and numerical tests. This preprint awaits independent mathematical and author review.",
-  "formal_scope": "The checks cover the displacement identities, triangle bound, projection inequalities and geometric decrease. The exchanges and limiting arguments are on paper.",
+  "formal_scope": "The formal checks cover selected exchange, score, packing and growth inequalities. The construction of the incidence records, feasibility of replacements and global induction remain written arguments.",
   "declarations": {
-    "LastLines": 14
+    "FinitePacking": 6,
+    "LastLines": 14,
+    "LocalExchange": 10
   },
   "lean_sources": [
-    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/lean/LastLines.lean"
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/lean/FinitePacking.lean",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/lean/LastLines.lean",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/lean/LocalExchange.lean"
   ],
   "computations": [
-    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/checks/last_lines.py"
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/checks/last_lines.py",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/checks/incidence.py",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/checks/cap.py",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/checks/multicap.py",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/checks/stress.py",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/checks/bounds.py",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/checks/transport.py"
   ],
   "evidence": [
-    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/evidence/last-lines-extended.json",
-    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/evidence/lean.txt"
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/evidence/bounds.json",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/evidence/cap.json",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/evidence/incidence.json",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/evidence/last-lines-extended.json",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/evidence/lean.txt",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/evidence/maxima_through_13.csv",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/evidence/multicap.json",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/evidence/stress.json",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/evidence/transport.json"
   ],
-  "changes": "Clarifies the signed deletion offset and includes direct comparisons of additions and deletions at matched sizes.",
-  "previous_release": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/tag/v1.0.0",
+  "changes": "Revises A logarithmic bound at the last Johnson refinement. A finite packing argument at every refinement now gives a bound for both frontiers and an explicit, very large cutoff for the eventual polynomial search. Filenames are retained for continuity.",
+  "previous_release": "https://github.com/Kohze/kleitman-west-logarithmic-refinement/releases/tag/v1.1.0",
   "additional_checks": [
-    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/audit/residuals.py",
-    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.1.0/audit/residuals.json"
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/audit/residuals.py",
+    "https://github.com/Kohze/kleitman-west-logarithmic-refinement/blob/v1.2.0/audit/residuals.json"
   ]
 }

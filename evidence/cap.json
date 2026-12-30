@@ -1,0 +1,13 @@
+{
+  "diagrams": 1397,
+  "earlier_cap": 804,
+  "empty_blocker": 173,
+  "inactive_corner_rejections": 56,
+  "inherited_cells": 78,
+  "packed_exchanges": 33775,
+  "peel_checks": 19854,
+  "positive_retention": 22981,
+  "regions": 2322,
+  "settings": 4,
+  "uncapped_rejections": 2142
+}
